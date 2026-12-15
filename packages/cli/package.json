@@ -1,6 +1,6 @@
 {
   "name": "@x-era/forge-cli",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Command line for Forge skill management (shares state with the DSH host)",
   "type": "module",
   "bin": {

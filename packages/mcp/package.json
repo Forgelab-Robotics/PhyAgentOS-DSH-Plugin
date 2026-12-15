@@ -1,6 +1,6 @@
 {
   "name": "@x-era/forge-mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "MCP stdio server exposing Forge skill management tools to any agent host",
   "type": "module",
   "bin": {
