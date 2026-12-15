@@ -1,10 +1,10 @@
-[English](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/README.md) | 中文
+[English](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/README.md) | 中文
 
 # PhyAgentOS-DSH-Plugin
 
 DeepSeek Harness（DSH）插件与工具集，用于安装、运行和管理 [Forge](https://github.com/PhyAgentOS/forge) skill：Dora dataflow、节点制品和 Gateway Tool API 的组合。
 
-[使用手册](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md) · [发布手册](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing_zh.md) · [npm 包列表](https://www.npmjs.com/org/x-era) · [GitHub Releases](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/releases) · [npm 包管理（维护者）](https://www.npmjs.com/settings/x-era/packages)
+[使用手册](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md) · [发布手册](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing_zh.md) · [npm 包列表](https://www.npmjs.com/org/x-era) · [GitHub Releases](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/releases) · [npm 包管理（维护者）](https://www.npmjs.com/settings/x-era/packages)
 
 ## 包与安装范围
 
@@ -48,7 +48,7 @@ pnpm dsh web
 
 `dsh web` 使用 `web` profile；`--profile dev` 的安装只对 `dev` 生效。新增组合包后，请重启已经运行的对应 profile，并新建对话。
 
-安装后应能加载 `forge-usage`、`forge-skill-development` 及 `forge_*` 管理工具。插件安装不等于安装机器人 skill、Dora 或硬件/模型依赖，完整验证步骤见 [使用手册](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md)。
+安装后应能加载 `forge-usage`、`forge-skill-development` 及 `forge_*` 管理工具。插件安装不等于安装机器人 skill、Dora 或硬件/模型依赖，完整验证步骤见 [使用手册](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md)。
 
 验证基线：npm DSH `0.2.2-rc.1`；另已验证 DSH `0.2.2-rc.2` 源码版 Web 的插件注册。
 
@@ -60,7 +60,7 @@ pnpm dsh web
 2. **装运行时**：“帮我初始化 Forge 初始环境：把 Forge 1 `dora 0.4.1` 和 Forge 2 `dora1 1.2.0` 装到 `~/.dsh/forge/support/` 并自检（需要镜像时可附带 PyPI 镜像地址）。”（`forge_environment_setup`）
 3. **调配置**：“查看 `web` profile 下的 Forge 配置，如需修改模型目录 `models.root` 或 Registry 请帮我安全更新并留备份。”（`forge_config_read` / `forge_config_write`）
 
-更多镜像、离线二进制与配置回滚示例见 [部署与配置](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/deployment.md)。
+更多镜像、离线二进制与配置回滚示例见 [部署与配置](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/deployment.md)。
 
 ## 使用示例
 
@@ -98,7 +98,7 @@ forge call robot-control-sim sim.get_robot_info
 forge stop robot-control-sim
 ```
 
-CLI 默认输出 JSON。action/session 的受理不等于执行完成，应通过 DSH/MCP 的 `forge_invocation_read` 查询 invocation，结果未知时不要重复提交动作。详见 [运行 skill](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md#运行-skill)。
+CLI 默认输出 JSON。action/session 的受理不等于执行完成，应通过 DSH/MCP 的 `forge_invocation_read` 查询 invocation，结果未知时不要重复提交动作。详见 [运行 skill](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md#运行-skill)。
 
 ## 查看已安装节点的源码
 
@@ -113,7 +113,7 @@ forge skill-source arbitrary-grasp-fx2 nodes/grasp_synthesizer/src/grasp_synthes
 
 源码查询只在需要时触发。开发者可提供 `sources/manifest.yaml` 与 `docs/SOURCE.md`。
 GitHub 节点用 Release 标签和提交锁定版本，获准分发的自研代码随包交付。
-详见[源码索引格式](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/skill-development.md#source-index)。
+详见[源码索引格式](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/skill-development.md#source-index)。
 
 ## 配置
 
@@ -131,12 +131,12 @@ GitHub 节点用 Release 标签和提交锁定版本，获准分发的自研代�
       zenohMulticast: false # 默认 false（为 Forge 2 注入 DORA_ZENOH_MULTICAST=off）
 ```
 
-请按 skill 要求替换可执行文件路径。`DSH_FORGE_HOME`、`DSH_FORGE_REGISTRY_URL`、`DSH_FORGE_DORA`、`DSH_FORGE_DORA1` 可提供环境默认值；宿主显式设置 `DORA_ZENOH_MULTICAST` 时优先级高于 `runtime.zenohMulticast`。优先级、鉴权 registry 和可选配置台见 [配置与数据](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md#配置与数据)。
+请按 skill 要求替换可执行文件路径。`DSH_FORGE_HOME`、`DSH_FORGE_REGISTRY_URL`、`DSH_FORGE_DORA`、`DSH_FORGE_DORA1` 可提供环境默认值；宿主显式设置 `DORA_ZENOH_MULTICAST` 时优先级高于 `runtime.zenohMulticast`。优先级、鉴权 registry 和可选配置台见 [配置与数据](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md#配置与数据)。
 
 ## 开发与发布
 
 ```sh
-git clone https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin.git
+git clone https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin.git
 cd PhyAgentOS-DSH-Plugin
 pnpm install --frozen-lockfile
 pnpm test
@@ -147,17 +147,17 @@ dsh plugin --profile web add file:/absolute/path/to/PhyAgentOS-DSH-Plugin/bundle
 
 单包发版流程：修改该包的版本 → 通过个人 fork PR 合入 `main` → 创建匹配 tag，例如 `forge-cli/v0.1.2`。新远端 tag 自动触发测试、npm 发布和带 tarball 的 GitHub Release；上传后每 15 秒查询公开状态，最多等待约 15 分钟。
 
-五个版本文件、tag 命名、OIDC、网页创建 tag 及失败恢复见 [发布手册](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing_zh.md)。维护者可直接进入 [npm 包管理](https://www.npmjs.com/settings/x-era/packages)。
+五个版本文件、tag 命名、OIDC、网页创建 tag 及失败恢复见 [发布手册](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing_zh.md)。维护者可直接进入 [npm 包管理](https://www.npmjs.com/settings/x-era/packages)。
 
 ## 文档导航
 
 | 内容 | 中文 | English |
 | --- | --- | --- |
-| 安装、使用、CLI/MCP 与排障 | [使用手册](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md) | [User guide](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/usage_en.md) |
-| 独立发版、tag 与 npm 授权 | [发布手册](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing_zh.md) | [Release guide](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing.md) |
+| 安装、使用、CLI/MCP 与排障 | [使用手册](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/usage.md) | [User guide](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/usage_en.md) |
+| 独立发版、tag 与 npm 授权 | [发布手册](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing_zh.md) | [Release guide](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/releasing.md) |
 
-其他文档：[部署与配置](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/deployment.md) · [运维](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/operations.md) · [安全](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/security.md) · [Skill 开发](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/skill-development.md) · [可移植性](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/docs/portability.md)。
+其他文档：[部署与配置](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/deployment.md) · [运维](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/operations.md) · [安全](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/security.md) · [Skill 开发](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/skill-development.md) · [可移植性](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/docs/portability.md)。
 
 ## 许可
 
-MIT，见 [LICENSE](https://github.com/PhyAgentOS/PhyAgentOS-DSH-Plugin/blob/main/LICENSE)。
+MIT，见 [LICENSE](https://github.com/Forgelab-Robotics/PhyAgentOS-DSH-Plugin/blob/main/LICENSE)。
